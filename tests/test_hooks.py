@@ -15,6 +15,7 @@ import post_tool_tracker
 import pre_tool_guard
 import stop_gate
 import aegis_report_bot
+import release_check
 
 
 def test_pre_tool_guard_warns_on_destructive_git():
@@ -87,3 +88,11 @@ def test_aegis_report_bot_summarizes_verified_session(tmp_path: Path):
     )
     report_pass = aegis_report_bot.build_impact_report(state_path=sp)
     assert "PASS (verified after last edit)" in report_pass
+
+
+def test_release_check_validates_repo_bundle():
+    root = Path(__file__).resolve().parent.parent
+    res = release_check.validate_release_bundle(root)
+    assert res["ok"] is True
+    assert res["errors"] == []
+    assert res["tag"] == "v0.1.0"
