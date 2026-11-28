@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/logo.svg" alt="AegisInquisitor Logo" width="120" height="120" />
+  <img src="assets/logo.svg?v=2" alt="AegisInquisitor Logo" width="120" height="120" />
 </p>
 
 <h1 align="center">AegisInquisitor</h1>
@@ -76,6 +76,7 @@ npx skills add Sierra0106/aegis-inquisitor --agent antigravity --yes
 - `PreToolUse` (`pre_tool_guard.py`) — Warns on destructive git commands (`reset --hard`, `push`, `rebase`).
 - `PostToolUse` (`post_tool_tracker.py`) — Records mutated files and passing test/validator runs in `${PLUGIN_DATA}`.
 - `Stop` (`stop_gate.py`) — Emits a clear warning if files were modified after the last passing test run. Set `AEGIS_STOP_GATE_MODE=block` for strict exit-code-2 enforcement.
+- **Impact Bot (`scripts/aegis_report_bot.py`)** — Generates a Markdown discipline scorecard (`python3 scripts/aegis_report_bot.py`) showing mutated files and post-edit verification status.
 
 ---
 

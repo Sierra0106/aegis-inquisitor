@@ -14,6 +14,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 import post_tool_tracker
 import pre_tool_guard
 import stop_gate
+import aegis_report_bot
 
 
 def test_pre_tool_guard_warns_on_destructive_git():
@@ -67,3 +68,22 @@ def test_plugin_manifest_and_hooks_json_valid():
     assert "Stop" in hooks["hooks"]
     for sk in manifest["skills"]:
         assert (root / sk / "SKILL.md").read_text(encoding="utf-8").startswith("---")
+
+
+def test_aegis_report_bot_summarizes_verified_session(tmp_path: Path):
+    sp = tmp_path / "session_state.json"
+    post_tool_tracker.record_post_tool(
+        {"tool_name": "edit_file", "tool_input": {"Path": "src/main.py"}},
+        state_path=sp,
+    )
+    report_warn = aegis_report_bot.build_impact_report(state_path=sp)
+    assert "WARN" in report_warn
+    assert "src/main.py" in report_warn
+
+    time.sleep(0.01)
+    post_tool_tracker.record_post_tool(
+        {"tool_name": "run_command", "tool_input": {"CommandLine": "pytest -q tests/"}, "exit_code": 0},
+        state_path=sp,
+    )
+    report_pass = aegis_report_bot.build_impact_report(state_path=sp)
+    assert "PASS (verified after last edit)" in report_pass
