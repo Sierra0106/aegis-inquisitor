@@ -10,13 +10,13 @@ A portable **Google Antigravity** reliability plugin combining:
 
 ### Full Antigravity Plugin
 ```bash
-agy plugin install https://github.com/<your-handle>/aegis-inquisitor.git
+agy plugin install https://github.com/Sierra0106/aegis-inquisitor.git
 agy plugin validate .
 ```
 
 ### Skills Only
 ```bash
-npx skills add <your-handle>/aegis-inquisitor --agent antigravity --yes
+npx skills add Sierra0106/aegis-inquisitor --agent antigravity --yes
 ```
 
 ## Hook Enforcement Mode
