@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="AegisInquisitor Logo">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6366f1"/>
+      <stop offset="55%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="deltaGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="48" fill="url(#bgGrad)"/>
+  <!-- Outer Aegis Shield -->
+  <path d="M128 28 L206 60 V126 C206 176 172 212 128 228 C84 212 50 176 50 126 V60 Z"
+        fill="none" stroke="url(#shieldGrad)" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M128 42 L194 69 V125 C194 168 164 199 128 214 C92 199 62 168 62 125 V69 Z"
+        fill="#0f172a" fill-opacity="0.85"/>
+  <!-- Antigravity Upward Delta + Verification Check -->
+  <path d="M128 70 L170 156 L146 144 L128 106 L110 144 L86 156 Z"
+        fill="url(#deltaGrad)"/>
+  <path d="M104 164 L121 180 L156 144"
+        fill="none" stroke="#34d399" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
