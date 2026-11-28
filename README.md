@@ -9,6 +9,7 @@
 </p>
 
 <p align="center">
+  <a href="https://skills.sh/Sierra0106/aegis-inquisitor"><img src="https://skills.sh/b/Sierra0106/aegis-inquisitor" alt="skills.sh" /></a>
   <a href="https://github.com/Sierra0106/aegis-inquisitor/actions/workflows/validate-plugin.yml"><img src="https://github.com/Sierra0106/aegis-inquisitor/actions/workflows/validate-plugin.yml/badge.svg" alt="Validate Plugin" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2563EB.svg?style=flat-square" alt="MIT License" /></a>
   <img src="https://img.shields.io/badge/stop--gate-warn%20mode-F59E0B.svg?style=flat-square" alt="Stop Gate: Warn Mode" />
@@ -29,16 +30,48 @@ AI coding agents often fail in predictable process ways: editing unread files, i
 
 ## Installation
 
-### Option 1: Full Antigravity Plugin (Rules + Skills + Hooks)
+> **Compatibility:** `skills/*/SKILL.md` and `rules/AGENTS.md` work across Antigravity, Claude Code, Cursor, and Codex. Automated Python lifecycle hooks (`hooks.json` / `stop_gate.py`) are Antigravity-specific.
+
+<details open>
+<summary><strong>Google Antigravity (Full Plugin: Rules + Skills + Hooks)</strong></summary>
+
 ```bash
 agy plugin install https://github.com/Sierra0106/aegis-inquisitor.git
 agy plugin validate .
 ```
+</details>
 
-### Option 2: Skills Only (Lightweight)
+<details>
+<summary><strong>Universal Skills CLI (<code>skills.sh</code> — All Agents)</strong></summary>
+
 ```bash
-npx skills add Sierra0106/aegis-inquisitor --agent antigravity --yes
+npx skills@latest add Sierra0106/aegis-inquisitor
 ```
+</details>
+
+<details>
+<summary><strong>Claude Code</strong></summary>
+
+```bash
+npx skills@latest add Sierra0106/aegis-inquisitor --agent claude-code
+```
+</details>
+
+<details>
+<summary><strong>Cursor</strong></summary>
+
+```bash
+npx skills@latest add Sierra0106/aegis-inquisitor --agent cursor
+```
+</details>
+
+<details>
+<summary><strong>Codex</strong></summary>
+
+```bash
+npx skills@latest add Sierra0106/aegis-inquisitor --agent codex
+```
+</details>
 
 ---
 
