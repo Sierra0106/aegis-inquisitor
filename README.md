@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/logo.svg?v=3" alt="AegisInquisitor Logo" width="120" height="120" />
+  <img src="https://raw.githubusercontent.com/Sierra0106/aegis-inquisitor/main/assets/logo.svg?v=3" alt="AegisInquisitor Logo" width="120" height="120" />
 </p>
 
 <h1 align="center">AegisInquisitor</h1>
@@ -77,6 +77,40 @@ npx skills add Sierra0106/aegis-inquisitor --agent antigravity --yes
 - `PostToolUse` (`post_tool_tracker.py`) — Records mutated files and passing test/validator runs in `${PLUGIN_DATA}`.
 - `Stop` (`stop_gate.py`) — Emits a clear warning if files were modified after the last passing test run. Set `AEGIS_STOP_GATE_MODE=block` for strict exit-code-2 enforcement.
 - **Impact Bot (`scripts/aegis_report_bot.py`)** — Generates a Markdown discipline scorecard (`python3 scripts/aegis_report_bot.py`) showing mutated files and post-edit verification status.
+
+---
+
+## FAQ — Why Use AegisInquisitor?
+
+<details open>
+<summary><strong>1. Why do I need AegisInquisitor if my AI agent already has a system prompt?</strong></summary>
+
+Long system prompts bloat your token budget and get ignored or truncated in deep sessions. AegisInquisitor keeps `AGENTS.md` lean, loads heavy protocols (`review-plan`, `verification-gate`, `blast-radius-audit`) **on demand**, and backs them with real Python lifecycle hooks (`hooks.json`).
+</details>
+
+<details>
+<summary><strong>2. Will it block my workflow or slow me down?</strong></summary>
+
+No. `stop_gate.py` ships in **`warn` mode by default** (`AEGIS_STOP_GATE_MODE=warn`). If files were modified without a fresh passing test run, it surfaces a clear warning instead of halting you. You can opt into strict enforcement anytime with `AEGIS_STOP_GATE_MODE=block`.
+</details>
+
+<details>
+<summary><strong>3. How does it stop hallucinated fixes and silent fake defaults?</strong></summary>
+
+Rules **G3**, **G5**, and **G9** require empirical command output *after* the final edit, prohibit silent synthetic fallbacks (like hardcoded dummy values in `except` blocks), and require inspecting actual dependency bodies and failure paths before editing.
+</details>
+
+<details>
+<summary><strong>4. Is it safe for production or high-stakes repositories?</strong></summary>
+
+Yes. **G11** enforces strict scope lock and `pre_tool_guard.py` warns on destructive git actions (`reset --hard`, `push`, `rebase`). For live financial or trading systems, the optional `highstakes-trading` skill adds **G8** (Display ≠ Decision firewall) and **G10** (Open-Position Safety).
+</details>
+
+<details>
+<summary><strong>5. How do I verify it is actually working in my session?</strong></summary>
+
+Run `python3 scripts/aegis_report_bot.py` to generate a Markdown discipline scorecard showing active guardrails, mutated files, and whether your session is `PASS (verified after last edit)`.
+</details>
 
 ---
 
