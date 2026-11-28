@@ -1,6 +1,6 @@
 ---
 name: blast-radius-audit
-description: Inspect AST/grep caller signatures and cross-module dependencies (V3) before editing shared or high-in-degree modules.
+description: Inspect AST/grep caller signatures and cross-module dependencies (V3) before editing shared or high-in-degree modules. Use when refactoring shared helpers, changing function signatures, or assessing change blast radius.
 ---
 
 # Blast Radius Audit (V3)

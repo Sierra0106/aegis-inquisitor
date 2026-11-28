@@ -1,6 +1,6 @@
 ---
 name: highstakes-trading
-description: Optional G10 Open-Position Safety and Display-vs-Decision firewall (G8) for algorithmic trading, broker adapters, and risk-gate repositories.
+description: Optional G10 Open-Position Safety and Display-vs-Decision firewall (G8) for algorithmic trading, broker adapters, and risk-gate repositories. Use when editing exit paths, halts, locks, or dashboards in live financial systems.
 ---
 
 # Highstakes Trading Safety (G8 & G10)

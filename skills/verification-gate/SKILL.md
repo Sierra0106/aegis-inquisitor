@@ -1,6 +1,6 @@
 ---
 name: verification-gate
-description: Enforce G3/G5/G9 evidence-before-completion — zero fake telemetry, no stale test claims, and explicit failed-calls reporting.
+description: Enforce G3/G5/G9 evidence-before-completion — require fresh post-edit test proof, eliminate silent fake telemetry defaults, and report failed calls. Use before claiming any task, bugfix, or refactor is complete or passing.
 ---
 
 # Verification Gate

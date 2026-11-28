@@ -1,6 +1,6 @@
 ---
 name: invariant-evolve
-description: Self-healing invariant logger — append root causes and mandatory defenses to .agents/invariants/ledger.md after edge cases or regressions.
+description: Self-healing invariant logger — extract root causes and mandatory defenses into .agents/invariants/ledger.md after edge cases, sandbox denials, or regressions. Use when capturing lessons learned so future agent runs do not repeat the same bug.
 ---
 
 # Invariant Evolve

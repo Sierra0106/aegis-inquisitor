@@ -1,6 +1,6 @@
 ---
 name: review-plan
-description: Pre-flight G1/G2/G9 plan review and 4-point pre-mortem audit before any non-trivial code or architecture change.
+description: Pre-flight G1/G2/G9 plan review and 4-point pre-mortem audit (V1-V6) before any non-trivial code or architecture change. Use when reviewing plans, checking dependency behaviour, preventing self-approval, or auditing runtime failure modes before implementation.
 ---
 
 # Review Plan Protocol
