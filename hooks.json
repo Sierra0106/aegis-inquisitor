@@ -1,0 +1,21 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "edit_file|write_file|run_command",
+        "command": "python3 \"${PLUGIN_ROOT}/scripts/pre_tool_guard.py\""
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "edit_file|write_file|run_command",
+        "command": "python3 \"${PLUGIN_ROOT}/scripts/post_tool_tracker.py\""
+      }
+    ],
+    "Stop": [
+      {
+        "command": "python3 \"${PLUGIN_ROOT}/scripts/stop_gate.py\""
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "aegis-inquisitor",
+  "version": "0.1.0",
+  "description": "Portable Antigravity reliability plugin combining G1-G11 engineering rules, AegisInquisitor pre-mortem audits (V1-V6), modular skills, and warn-mode verification hooks.",
+  "author": {
+    "name": "Anant Trivedi"
+  },
+  "license": "MIT",
+  "rules": [
+    "rules/AGENTS.md"
+  ],
+  "skills": [
+    "skills/review-plan",
+    "skills/verification-gate",
+    "skills/blast-radius-audit",
+    "skills/invariant-evolve",
+    "skills/highstakes-trading"
+  ],
+  "hooks": "hooks.json"
+}
